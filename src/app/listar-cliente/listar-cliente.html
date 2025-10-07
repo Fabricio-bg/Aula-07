@@ -1,0 +1,94 @@
+<div class="row mt-3">
+    <div class=" mb-3 col-sm-6">
+        <input type="text" class="form-control" aria-label="Sizing example input"
+            aria-describedby="inputGroup-sizing-sm" placeholder="Pesquise aqui" [(ngModel)]="nome">
+    </div>
+    <div class="col-sm-6">
+        <button class="btn btn-primary " type="button">Pesquisa</button>
+        <button class="btn btn-danger ms-2" (click)="open(content)"> <i class="bi bi-plus"></i> Novo</button>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <input type="checkbox" [(ngModel)]="mostrarTabela">
+        <label for="">Mostrar Tabela.</label>
+    </div>
+</div>
+
+<div class="row">
+    @if (mostrarTabela){
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">NOME</th>
+                <th scope="col">CIDADE</th>
+                <th scope="col">STATUS</th>
+                <th scope="col">SLECIONAR</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for(c of clientes; track $index){
+            <tr>
+                <th scope="row">{{c.id}}</th>
+                <td [ngStyle]="{'background-color': nome === c.nome ? 'yellow' : 'white'}">{{c.nome}}</td>
+                <td [ngClass]="{'saoPaulo': c.cidade === 'São Paulo'}">{{c.cidade}}</td>
+                <td>
+                    @switch (c.cidade){
+                    @case('São Paulo'){
+                    <span class="badge bg-success">Ativo</span>
+                    }
+                    @case('Rio de Janeiro'){
+                    <span class="badge bg-warning text-dark">Inativo</span>
+                    }
+                    @default{
+                    <span class="badge bg-danger">Indefinido</span>
+                    }
+                    }
+                </td>
+                <td>
+                    <button class="btn btn-primary btn-sm" (click)="clienteSelecionado = c">Selecionar</button>
+                </td>
+
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (clienteSelecionado != null){
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Cliente Selecionado:</h5>
+                    <p><strong>ID:</strong> {{clienteSelecionado.id}}</p>
+                    <p><strong>Nome:</strong> {{clienteSelecionado.nome}}</p>
+                    <p><strong>Cidade:</strong> {{clienteSelecionado.cidade}}</p>
+                    <button class=" btn btn-secondary" (click)="clienteSelecionado = null">Limpar Seleção</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+    }
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <h4 class="modal-title" id="modal-basic-title">Adicionar Cliente</h4>
+            <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+        </div>
+        <div class="modal-body">
+            <label class="form-label">Nome:</label>
+            <input type="text" class="form-control w-50">
+            <br>
+            <label class="form-label">Celular:</label>
+            <input type="tel" class="form-control w-50">
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" (click)="('Save click')">Salvar</button>
+        </div>
+    </ng-template>
+</div>

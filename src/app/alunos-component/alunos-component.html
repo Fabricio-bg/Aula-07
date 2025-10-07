@@ -1,0 +1,40 @@
+<div class="row">
+    <div class="col">
+        @if(alunos.length === 0){
+            <div class="alert alert-warning" role="alert">
+                Nenhum aluno cadastrado!
+            </div>
+        }
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Nota</th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+
+            <tbody>
+                @for(a of alunos; track $index){
+              <tr>
+                <th scope="row">{{a.id}}</th>
+                <td>{{a.nome}}</td>
+                <td>{{a.nota}}</td>
+                <td>@switch (true){
+                    @case(a.nota >= 7){
+                        <span class="badge bg-success">Aprovado</span>
+                    }
+                    @case(a.nota >= 5 && a.nota < 7){
+                        <span class="badge bg-warning text-dark">Recuperação</span>
+                    }
+                    @default{
+                        <span class="badge bg-danger">Reprovado</span>
+                    }
+                }</td>
+              </tr>
+                }   
+            </tbody>
+          </table>
+    </div>
+</div>

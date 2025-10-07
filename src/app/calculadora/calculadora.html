@@ -1,0 +1,23 @@
+<div class="col">
+    <div class="row">
+        <label>Num1:</label>
+        <input type="Number" [(ngModel)]="num1" />
+    </div>
+    <br>
+    <div class="row">
+        <label>Num2:</label>
+        <input type="Number" [(ngModel)]="num2" />
+    </div>
+    <br>
+    <div>
+        <button (click)="somar()" class="btn">Somar</button>
+        <button (click)="subtrair()" class="btn">Subtrair</button>
+        <button (click)="mult()" class="btn">Multiplicar</button>
+        <button (click)="dividir()" class="btn">Dividir</button>
+    </div>
+    <br>
+    <div class="row">
+        <label>Resultado:</label>
+        <input [ngModel]="resultado" />
+    </div>
+</div>

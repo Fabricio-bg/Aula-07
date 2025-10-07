@@ -1,0 +1,12 @@
+<!-- Interpolação ts-> html -->
+<p>noticia-detalhe works! id: {{id}}</p> 
+
+<!-- Property Binding ts -> html -->
+<img [src]="urlImagem" >
+<br>
+<!-- Event Binding html -> ts -->
+ <button (click)="exibirMensagem()">Mensagem</button>
+<br><br>
+ <!-- To Way Data Binding -->
+<input [(ngModel)]="texto" />
+<p>Você digitou: {{texto}}</p>
